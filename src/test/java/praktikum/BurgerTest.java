@@ -34,12 +34,27 @@ public class BurgerTest {
     }
 
     @Test
+    @DisplayName("addIngredient размер списка ингредиентов")
+    public void addIngredientIncreasesSize() {
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling);
+        assertEquals(2, burger.ingredients.size());
+    }
+
+    @Test
     @DisplayName("addIngredient добавляет ингредиент в конец списка")
     public void addIngredientAppendsToList() {
         burger.addIngredient(sauce);
         burger.addIngredient(filling);
-        assertEquals(2, burger.ingredients.size());
         assertSame(filling, burger.ingredients.get(1));
+    }
+    @Test
+    @DisplayName("removeIngredient уменьшает размер списка ингредиентов")
+    public void removeIngredientDeDecreasesSize() {
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling);
+        burger.removeIngredient(0);
+        assertEquals(1, burger.ingredients.size());
     }
 
     @Test
@@ -48,17 +63,24 @@ public class BurgerTest {
         burger.addIngredient(sauce);
         burger.addIngredient(filling);
         burger.removeIngredient(0);
-        assertEquals(1, burger.ingredients.size());
         assertSame(filling, burger.ingredients.get(0));
     }
 
     @Test
-    @DisplayName("moveIngredient меняет порядок ингредиентов")
-    public void moveIngredientChangesOrder() {
+    @DisplayName("moveIngredient ставит ингредиент на новую позицию")
+    public void moveIngredientPlacesElementAtNewIndex() {
         burger.addIngredient(sauce);
         burger.addIngredient(filling);
         burger.moveIngredient(0, 1);
         assertSame(filling, burger.ingredients.get(0));
+    }
+
+    @Test
+    @DisplayName("moveIngredient сдвигает элемент на освободившееся место")
+    public void moveIngredientShiftsOtherElement() {
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling);
+        burger.moveIngredient(0, 1);
         assertSame(sauce, burger.ingredients.get(1));
     }
 
